@@ -1,0 +1,69 @@
+// Exemples de requêtes pour tester l'API
+// Utilisez Postman ou modifiez les URLs si votre API est en production
+
+// ============================================
+// 1. AFFICHER TOUS LES ÉTUDIANTS
+// ============================================
+GET http://localhost:3000/api/etudiants
+
+
+// ============================================
+// 2. AFFICHER UN ÉTUDIANT PAR ID
+// ============================================
+GET http://localhost:3000/api/etudiants/1
+
+
+// ============================================
+// 3. AJOUTER UN NOUVEL ÉTUDIANT
+// ============================================
+POST http://localhost:3000/api/etudiants
+Content-Type: application/json
+
+{
+  "nom": "Thomas Leclerc",
+  "email": "thomas@email.com",
+  "specialite": "Génie Civil"
+}
+
+
+// ============================================
+// 4. MODIFIER UN ÉTUDIANT
+// ============================================
+PUT http://localhost:3000/api/etudiants/1
+Content-Type: application/json
+
+{
+  "nom": "Jean Dupont Updated",
+  "email": "jean.new@email.com",
+  "specialite": "Informatique Avancée"
+}
+
+
+// ============================================
+// 5. SUPPRIMER UN ÉTUDIANT
+// ============================================
+DELETE http://localhost:3000/api/etudiants/1
+
+
+// ============================================
+// EXEMPLES AVEC CURL (Terminal)
+// ============================================
+
+// Lister tous les étudiants
+// curl http://localhost:3000/api/etudiants
+
+// Obtenir un étudiant par ID
+// curl http://localhost:3000/api/etudiants/1
+
+// Ajouter un étudiant
+// curl -X POST http://localhost:3000/api/etudiants \
+//   -H "Content-Type: application/json" \
+//   -d '{"nom":"Anne Dupuis","email":"anne@email.com","specialite":"Chimie"}'
+
+// Modifier un étudiant
+// curl -X PUT http://localhost:3000/api/etudiants/1 \
+//   -H "Content-Type: application/json" \
+//   -d '{"nom":"Jean Updated","email":"jean.updated@email.com","specialite":"Informatique"}'
+
+// Supprimer un étudiant
+// curl -X DELETE http://localhost:3000/api/etudiants/1
